@@ -12,6 +12,7 @@ import { findImage } from "~/utils/images";
 import type { MetaData } from "~/types";
 import Image from "~/components/common/Image.astro";
 import FacilityJsonLd from "~/components/blog/FacilityJsonLd.astro";
+import FaqJsonLd from "~/components/common/FaqJsonLd.astro";
 import BreadcrumbNav from "~/components/blog/BreadcrumbNav.astro";
 import {
   getFishingFacilityIndexMetadata,
@@ -239,6 +240,7 @@ if (type === "facility") {
   {
     type === "facility" ? (
       <>
+        <FaqJsonLd faq={post.data.faq} />
         <FacilityJsonLd
           name={post.data.title}
           description={post.data.description || post.data.excerpt}

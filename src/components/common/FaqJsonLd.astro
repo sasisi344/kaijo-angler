@@ -1,0 +1,36 @@
+---
+// 記事 frontmatter の faq から FAQPage の構造化データを出す（faq がなければ何も出さない）。
+// 表示は <Faq>（~/components/common/Faq.astro）。正本: .agents/skills/faq-rules.md
+interface FaqItem {
+  q: string;
+  a: string;
+  link?: { text: string; href: string };
+}
+interface Props {
+  faq?: FaqItem[];
+}
+
+const { faq } = Astro.props;
+const site = Astro.site ?? new URL('https://kaijo-fishing.com');
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const json =
+  faq && faq.length > 0
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.link
+              ? `${item.a} <a href="${new URL(item.link.href, site).href}">${item.link.text}</a>`
+              : item.a,
+          },
+        })),
+      })
+    : null;
+---
+
+{json && <script is:inline type="application/ld+json" set:html={json} />}

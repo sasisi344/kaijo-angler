@@ -38,6 +38,7 @@
 - frontmatter は `title`, `description`, `publishDate`, `category`, `tags`, `image`, `lastmod` を使用する
 - `slug:` フィールドは不要（Astro Content Layer が自動生成）
 - `created:` フィールドはスキーマにないため使用しない
+- 記事の FAQ（frontmatter の `faq` と `<Faq>`、FAQPage の構造化データ。2026-11-29 ユーザー承認でスキーマに追加）の書き方: `.agents/skills/faq-rules.md`
 - **`src/content/config.ts`（スキーマ）は、ユーザーの確認なしに変更しない**。1記事で複数店舗を扱う場合も、スキーマは増やさず `google_maps` / `facility_details` を1組に統合する（詳細は `kaijo-content-schema` スキル）
 
 ## 休業情報だけの deploy（2026-11-24 ユーザーの包括承認）

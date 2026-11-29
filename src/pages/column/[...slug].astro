@@ -6,6 +6,7 @@ import Hero from '~/components/widgets/Hero.astro';
 import { findImage } from '~/utils/images';
 import type { MetaData } from '~/types';
 import { getPermalink } from '~/utils/permalinks';
+import FaqJsonLd from '~/components/common/FaqJsonLd.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('column');
@@ -42,6 +43,7 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
+  <FaqJsonLd faq={post.data.faq} />
   <Hero
     tagline={post.data.category}
     title={post.data.title}

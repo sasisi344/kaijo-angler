@@ -1,0 +1,53 @@
+---
+// 記事のよくある質問。中身は frontmatter の faq に書き、MDX から <Faq items={frontmatter.faq} /> で呼ぶ。
+// group を付けた質問は本文の途中に <Faq items={frontmatter.faq} group="名前" level={3} /> で置き、
+// group なしの質問は記事の末尾にまとめる。構造化データ（FAQPage）は記事ページが faq 全体から出す。
+// 正本: .agents/skills/faq-rules.md
+interface FaqItem {
+  q: string;
+  a: string;
+  group?: string;
+  link?: { text: string; href: string };
+}
+
+interface Props {
+  items?: FaqItem[];
+  group?: string;
+  title?: string;
+  level?: 2 | 3;
+}
+
+const { items = [], group, title = 'よくある質問', level = 2 } = Astro.props;
+const shown = items.filter((item) => (group ? item.group === group : !item.group));
+const TitleTag = level === 2 ? 'h2' : 'h3';
+const QuestionTag = level === 2 ? 'h3' : 'h4';
+---
+
+{
+  shown.length > 0 && (
+    <section class="faq-block" data-faq-group={group ?? 'end'}>
+      <TitleTag>{title}</TitleTag>
+      <div class="not-prose grid gap-3">
+        {shown.map((item) => (
+          <div class="k-card p-5">
+            <QuestionTag class="flex items-baseline gap-2 font-heading font-bold text-base md:text-lg">
+              <span class="font-en text-primary" aria-hidden="true">Q.</span>
+              {item.q}
+            </QuestionTag>
+            <p class="mt-2 leading-relaxed">
+              {item.a}
+              {item.link && (
+                <>
+                  {' '}
+                  <a href={item.link.href} class="text-primary underline underline-offset-4">
+                    {item.link.text}
+                  </a>
+                </>
+              )}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

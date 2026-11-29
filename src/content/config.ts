@@ -76,6 +76,20 @@ const ymdDate = z
   .transform((v) => (typeof v === 'string' ? v : v.toISOString().slice(0, 10)))
   .pipe(z.string().regex(/^\d{4}-\d{2}-\d{2}$/));
 
+// 記事のよくある質問（2026-11-29 ユーザー承認で追加）。本文の <Faq> が表示し、記事ページが FAQPage の構造化データにする。
+// 正本: .agents/skills/faq-rules.md
+const faqDefinition = () =>
+  z
+    .array(
+      z.object({
+        q: z.string(),
+        a: z.string(),
+        group: z.string().optional(), // 本文の途中に分けて置くときの名前（<Faq group="...">）
+        link: z.object({ text: z.string(), href: z.string() }).optional(), // 詳しく書いた記事
+      })
+    )
+    .optional();
+
 const fishingFacilityCollection = defineCollection({
   loader: glob({ 
     pattern: '**/*.{md,mdx}', 
@@ -101,6 +115,7 @@ const fishingFacilityCollection = defineCollection({
     featureimage: image().optional(),
     status: z.enum(['closed', 'suspended']).optional(),
     metadata: metadataDefinition(),
+    faq: faqDefinition(),
     google_maps: z.object({
       map_url: z.string().optional(),
       place_id: z.string().optional(),
@@ -192,6 +207,7 @@ const tacticsCollection = defineCollection({
     description: z.string().optional(),
     excerpt: z.string().optional(),
     image: image().optional(),
+    faq: faqDefinition(),
   }),
 });
 
@@ -209,6 +225,7 @@ const columnCollection = defineCollection({
     tags: z.array(z.string()).optional(),
     description: z.string().optional(),
     image: image().optional(),
+    faq: faqDefinition(),
   }),
 });
 
