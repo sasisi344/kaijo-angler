@@ -1,0 +1,15 @@
+{
+  "fetchedAt": "2026-11-29T00:16:31.494Z",
+  "site": "KA",
+  "command": "ga4",
+  "args": {
+    "site": "KA",
+    "event": "affiliatecard_click",
+    "dims": "pagePath,customEvent:placement",
+    "start": "2026-11-01",
+    "end": "2026-11-28",
+    "slug": "e5-cardclick-nov"
+  },
+  "start": "2026-11-01",
+  "end": "2026-11-28"
+}

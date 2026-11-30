@@ -1,0 +1,15 @@
+{
+  "fetchedAt": "2026-11-30T04:42:46.654Z",
+  "site": "KA",
+  "command": "ga4",
+  "args": {
+    "site": "KA",
+    "dims": "pagePath",
+    "metrics": "screenPageViews",
+    "start": "2026-11-02",
+    "end": "2026-11-29",
+    "slug": "pv28-nov"
+  },
+  "start": "2026-11-02",
+  "end": "2026-11-29"
+}

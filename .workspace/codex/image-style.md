@@ -1,6 +1,6 @@
 # 海上アングラー — 画像のトーンとキャラクター性
 
-作成: 2026-11-07（CC。`.agents/skills/image-create.md`・`category-rules.md` §3・`scripts/image-tools/generate-image.js` の方針をまとめたもの）。画像の流れは `hq/org/README.md` §4。
+作成: 2026-11-07（CC。`.agents/skills/image-create.md`・`category-rules.md` §3・`scripts/image-tools/generate-image.js` の方針をまとめたもの）。画像の流れは `hq/.workspace/task/org/README.md` §4。
 
 ## 1. 絵の人格（キャラクター性）
 
@@ -70,7 +70,7 @@ node scripts/image-tools/generate-image.js "<PROMPT>" "<記事のフォルダ>/f
 - 生成したら画像を開き、文字の混入と不自然な構造を確かめる
 - **画像内の日本語は1文字ずつ確かめる**。入れる文言は短いラベルにしてプロンプトにそのまま書き、生成後にプロンプトと本文の両方と見比べる。誤字・崩れた字・余計な字が残っていたら、そのまま使わない。ラベルと指し示す線の位置が内容に合っているかも確かめる。報告書に画像内の文言を書く
 - やり直しは1枚につき1回まで。文字の誤りが直らないときは、文字なしの図にするか、記事の表で書く。2回目もよくなければ、残して報告書に書く
-- 生成できないときは、プロンプトと保存先を報告書に書いて次へ進む（`hq/org/README.md` §4）
+- 生成できないときは、プロンプトと保存先を報告書に書いて次へ進む（`hq/.workspace/task/org/README.md` §4）
 
 ## 6. SVG で作る説明画像（2026-11-09 追加）
 

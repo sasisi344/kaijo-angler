@@ -1,0 +1,16 @@
+{
+  "fetchedAt": "2026-11-29T00:17:41.893Z",
+  "site": "KA",
+  "command": "ga4",
+  "args": {
+    "site": "KA",
+    "event": "affiliatecard_click",
+    "dims": "date,pagePath,customEvent:placement,customEvent:affiliate_id",
+    "page": "hiruga",
+    "start": "2026-10-01",
+    "end": "2026-11-28",
+    "slug": "e5-hiruga-click"
+  },
+  "start": "2026-10-01",
+  "end": "2026-11-28"
+}

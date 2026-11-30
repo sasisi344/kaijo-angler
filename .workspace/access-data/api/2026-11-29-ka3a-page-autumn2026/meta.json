@@ -1,0 +1,14 @@
+{
+  "fetchedAt": "2026-11-29T00:43:00.587Z",
+  "site": "KA",
+  "command": "gsc",
+  "args": {
+    "site": "KA",
+    "start": "2026-10-01",
+    "end": "2026-11-25",
+    "dims": "page",
+    "slug": "ka3a-page-autumn2026"
+  },
+  "start": "2026-10-01",
+  "end": "2026-11-25"
+}

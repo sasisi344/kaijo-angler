@@ -3,7 +3,7 @@
 作成: 2026-11-08（CC）。ユーザー指示「カバーのない記事をリスト化し、記事内容を確認したうえで、インフォグラフィックの余地・リライトでの体験向上を見て、カバーの不足をすべて補う」。
 
 - 進捗（2026-11-09）: C1 の4本は KA-2 で `image:` とカバーが入った（検収 `.workspace/admin-review/2026-11-09-KA-2.md`）。残りは C2 の9本・C3 の6本
-- 進捗の正本: `weekly-task.md` の C1・C2・C3。バッチは `hq/roadmap/kaijo-angler.md`（KA-2・KA-4・KA-8）
+- 進捗の正本: `weekly-task.md` の C1・C2・C3。バッチは `hq/.workspace/task/roadmap/kaijo-angler.md`（KA-2・KA-4・KA-8）
 - 画像のトーン・プロンプト・生成コマンド: `.workspace/codex/image-style.md`
 - 画像は、記事にプロンプトを書いた段階で生成してよい（2026-11-06 ユーザー決定）
 

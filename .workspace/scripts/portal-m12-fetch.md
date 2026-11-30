@@ -1,6 +1,6 @@
 # KA-PORTAL M12 取得手順
 
-作成: 2026-11-21。正本: `.workspace/.task/schedule-task.md` M12、`hq/tools/analytics-fetch/README.md`。
+作成: 2026-11-21。正本: `.workspace/.task/schedule-task.md` M12、`hq/.workspace/seo/tools/analytics-fetch/README.md`。
 実行場所は `C:/Users/sasis/344blog/kaijo-angler`（PowerShell）。ここでは API を呼ばず、全コマンドに `--dry-run` を付けている。
 
 ## 期間と保存
@@ -32,71 +32,71 @@ M12の初回確認予定は12/19以降。ただしGSCは直近2〜3日が未確�
 ### after-gsc-query
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs gsc --site KA --start 2026-11-21 --end 2026-12-18 --query 海上釣り堀 --dims query --limit 1000000 --slug portal-m12-after-query --out .workspace/access-data/api/2026-12-19-portal-m12/after/gsc-query --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs gsc --site KA --start 2026-11-21 --end 2026-12-18 --query 海上釣り堀 --dims query --limit 1000000 --slug portal-m12-after-query --out .workspace/access-data/api/2026-12-19-portal-m12/after/gsc-query --dry-run
 ```
 
 ### after-gsc-query-page
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs gsc --site KA --start 2026-11-21 --end 2026-12-18 --query 海上釣り堀 --dims query,page --limit 1000000 --slug portal-m12-after-query-page --out .workspace/access-data/api/2026-12-19-portal-m12/after/gsc-query-page --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs gsc --site KA --start 2026-11-21 --end 2026-12-18 --query 海上釣り堀 --dims query,page --limit 1000000 --slug portal-m12-after-query-page --out .workspace/access-data/api/2026-12-19-portal-m12/after/gsc-query-page --dry-run
 ```
 
 ### after-ga4-facility_search
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-11-21 --end 2026-12-18 --event facility_search --dims customEvent:date_mode,customEvent:show_closed,customEvent:excluded_closed,customEvent:area --metrics eventCount --limit 100000 --slug portal-m12-after-facility_search --out .workspace/access-data/api/2026-12-19-portal-m12/after/ga4-facility_search --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-11-21 --end 2026-12-18 --event facility_search --dims customEvent:date_mode,customEvent:show_closed,customEvent:excluded_closed,customEvent:area --metrics eventCount --limit 100000 --slug portal-m12-after-facility_search --out .workspace/access-data/api/2026-12-19-portal-m12/after/ga4-facility_search --dry-run
 ```
 
 ### after-ga4-facility_search_click
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-11-21 --end 2026-12-18 --event facility_search_click --dims pagePath --metrics eventCount --limit 100000 --slug portal-m12-after-facility_search_click --out .workspace/access-data/api/2026-12-19-portal-m12/after/ga4-facility_search_click --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-11-21 --end 2026-12-18 --event facility_search_click --dims pagePath --metrics eventCount --limit 100000 --slug portal-m12-after-facility_search_click --out .workspace/access-data/api/2026-12-19-portal-m12/after/ga4-facility_search_click --dry-run
 ```
 
 ### after-ga4-facility_near_me
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-11-21 --end 2026-12-18 --event facility_near_me --dims eventName --metrics eventCount --limit 100000 --slug portal-m12-after-facility_near_me --out .workspace/access-data/api/2026-12-19-portal-m12/after/ga4-facility_near_me --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-11-21 --end 2026-12-18 --event facility_near_me --dims eventName --metrics eventCount --limit 100000 --slug portal-m12-after-facility_near_me --out .workspace/access-data/api/2026-12-19-portal-m12/after/ga4-facility_near_me --dry-run
 ```
 
 ### after-ga4-facility_ranking_search
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-11-21 --end 2026-12-18 --event facility_ranking_search --dims customEvent:area --metrics eventCount --limit 100000 --slug portal-m12-after-facility_ranking_search --out .workspace/access-data/api/2026-12-19-portal-m12/after/ga4-facility_ranking_search --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-11-21 --end 2026-12-18 --event facility_ranking_search --dims customEvent:area --metrics eventCount --limit 100000 --slug portal-m12-after-facility_ranking_search --out .workspace/access-data/api/2026-12-19-portal-m12/after/ga4-facility_ranking_search --dry-run
 ```
 
 ### before-gsc-query
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs gsc --site KA --start 2026-10-24 --end 2026-11-20 --query 海上釣り堀 --dims query --limit 1000000 --slug portal-m12-before-query --out .workspace/access-data/api/2026-12-19-portal-m12/before/gsc-query --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs gsc --site KA --start 2026-10-24 --end 2026-11-20 --query 海上釣り堀 --dims query --limit 1000000 --slug portal-m12-before-query --out .workspace/access-data/api/2026-12-19-portal-m12/before/gsc-query --dry-run
 ```
 
 ### before-gsc-query-page
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs gsc --site KA --start 2026-10-24 --end 2026-11-20 --query 海上釣り堀 --dims query,page --limit 1000000 --slug portal-m12-before-query-page --out .workspace/access-data/api/2026-12-19-portal-m12/before/gsc-query-page --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs gsc --site KA --start 2026-10-24 --end 2026-11-20 --query 海上釣り堀 --dims query,page --limit 1000000 --slug portal-m12-before-query-page --out .workspace/access-data/api/2026-12-19-portal-m12/before/gsc-query-page --dry-run
 ```
 
 ### before-ga4-facility_search
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-10-24 --end 2026-11-20 --event facility_search --dims customEvent:date_mode,customEvent:show_closed,customEvent:excluded_closed,customEvent:area --metrics eventCount --limit 100000 --slug portal-m12-before-facility_search --out .workspace/access-data/api/2026-12-19-portal-m12/before/ga4-facility_search --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-10-24 --end 2026-11-20 --event facility_search --dims customEvent:date_mode,customEvent:show_closed,customEvent:excluded_closed,customEvent:area --metrics eventCount --limit 100000 --slug portal-m12-before-facility_search --out .workspace/access-data/api/2026-12-19-portal-m12/before/ga4-facility_search --dry-run
 ```
 
 ### before-ga4-facility_search_click
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-10-24 --end 2026-11-20 --event facility_search_click --dims pagePath --metrics eventCount --limit 100000 --slug portal-m12-before-facility_search_click --out .workspace/access-data/api/2026-12-19-portal-m12/before/ga4-facility_search_click --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-10-24 --end 2026-11-20 --event facility_search_click --dims pagePath --metrics eventCount --limit 100000 --slug portal-m12-before-facility_search_click --out .workspace/access-data/api/2026-12-19-portal-m12/before/ga4-facility_search_click --dry-run
 ```
 
 ### before-ga4-facility_near_me
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-10-24 --end 2026-11-20 --event facility_near_me --dims eventName --metrics eventCount --limit 100000 --slug portal-m12-before-facility_near_me --out .workspace/access-data/api/2026-12-19-portal-m12/before/ga4-facility_near_me --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-10-24 --end 2026-11-20 --event facility_near_me --dims eventName --metrics eventCount --limit 100000 --slug portal-m12-before-facility_near_me --out .workspace/access-data/api/2026-12-19-portal-m12/before/ga4-facility_near_me --dry-run
 ```
 
 ### before-ga4-facility_ranking_search
 
 ```powershell
-node C:/Users/sasis/344blog/hq/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-10-24 --end 2026-11-20 --event facility_ranking_search --dims customEvent:area --metrics eventCount --limit 100000 --slug portal-m12-before-facility_ranking_search --out .workspace/access-data/api/2026-12-19-portal-m12/before/ga4-facility_ranking_search --dry-run
+node C:/Users/sasis/344blog/hq/.workspace/seo/tools/analytics-fetch/fetch.mjs ga4 --site KA --start 2026-10-24 --end 2026-11-20 --event facility_ranking_search --dims customEvent:area --metrics eventCount --limit 100000 --slug portal-m12-before-facility_ranking_search --out .workspace/access-data/api/2026-12-19-portal-m12/before/ga4-facility_ranking_search --dry-run
 ```

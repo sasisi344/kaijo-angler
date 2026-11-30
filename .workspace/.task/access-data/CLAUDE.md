@@ -1,6 +1,6 @@
 # access-data — アクセスデータ格納ルール
 
-> **2026-11 から、GA4・GSC の正本は API のデータ**。置き場は `.workspace/access-data/api/`（`monthly/<年>/m<月>/` が月次、`<取得日>-<名前>/` が随時の取得）。取り方は `monthly/README.md` と `hq/tools/analytics-fetch/README.md`。このフォルダは w42 までの画面の書き出しで、消さずに残す。API のデータと混ぜて計算しない。以下の週番号・命名・期間のルールは、このフォルダの週次データを読むときに使う。
+> **2026-11 から、GA4・GSC の正本は API のデータ**。置き場は `.workspace/access-data/api/`（`monthly/<年>/m<月>/` が月次、`<取得日>-<名前>/` が随時の取得）。取り方は `monthly/README.md` と `hq/.workspace/seo/tools/analytics-fetch/README.md`。このフォルダは w42 までの画面の書き出しで、消さずに残す。API のデータと混ぜて計算しない。以下の週番号・命名・期間のルールは、このフォルダの週次データを読むときに使う。
 
 GA4・GSC の週次エクスポートを置く場所。**分析の前に必ず [`INDEX.md`](INDEX.md) を読む**（週ごとの期間・ファイル名・比較可否が一覧化されている）。ファイルを開いて期間を推測しない。
 

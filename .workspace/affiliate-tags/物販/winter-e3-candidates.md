@@ -15,7 +15,7 @@ tags:
 > [!important]
 > `weekly-task.md` の E3（11/14）用の候補。**運営者（さしし）が「さししの所感」を1行書いたものから順に、Claude がカード（`src/content/affiliates/tackle/common-*.json`）にする。** 所感が空の商品はカードにしない。
 > 所感はカードの `reason` の元にする。使ったことがなくても「なぜこれを選ぶか」「どんな人に向くか」でよい（使っていない物に使った感想は書かない）。
-> 売り方は `kaijo-affiliate-sales` スキル、書き方の型は `hq/affiliate-copy-rewrite.md` §2。
+> 売り方は `kaijo-affiliate-sales` スキル、書き方の型は `hq/.workspace/affiliate/affiliate-copy-rewrite.md` §2。
 
 ## 使い方
 

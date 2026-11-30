@@ -13,7 +13,7 @@ tags:
 > [!important]
 > **ユーザー決定（2026-11-15）**: 収益化が進まない原因のうち、まず**ライティング規約を改善する**方向を取る。既存ルールを直し、リライトの余地を明らかにしてタスクにする。
 > 規約の正本は `.agents/skills/kaijo-writing-rule.md` §4。ここには根拠・余地・順番を置く。
-> 関連: [[winter-monetization-plan]]／hq の H-39（`hq/affiliate-copy-rewrite.md`。AF-4 以降はこの規約で書く）／[[next-task]] 項目8
+> 関連: [[winter-monetization-plan]]／hq の H-39（`hq/.workspace/affiliate/affiliate-copy-rewrite.md`。AF-4 以降はこの規約で書く）／[[next-task]] 項目8
 
 ---
 
