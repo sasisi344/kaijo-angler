@@ -1,37 +1,62 @@
 ---
-// 記事の広告（手動ユニット）。釣！浜名湖の配置（hq:H-41）に合わせた（2026-12-03）。
+// 記事の広告（手動ユニット）。2026-12-03 に配置を文字数で決める形に改めた。
 //  - 最初の H2 の直後にディスプレイ（kaijo-disp）
-//  - 3つ目ごとの H2 の前に記事内広告（kaijo-kiji1、最大2枠）
-//  - 最後の H2 の前に記事内広告（kaijo-kiji2）
-//  - 記事の直後に Multiplex（kaijo-multi）
+//  - 記事内広告（kaijo-kiji1・kiji2）は、ディスプレイから「まとめ」の H2 までの文字数で数を決め、
+//    その区間を等分した位置に最も近い H2 の前（＝前の節の末尾）に置く
+//    2,000字未満: 0枠／6,000字未満: 1枠（中間）／それ以上: 2枠（1/3・2/3）
+//    前の広告から 1,200字・「まとめ」まで 1,000字あかない H2 には置かない
+//  - 「まとめ」の節の直後に Multiplex（kaijo-multi）。まとめが見つからなければ記事の直後
 // 商品カード（AffiliateCard・TackleCard）のすぐ後の H2 には置かない。
 // adsbygoogle.js 本体は Layout の AdSense.astro が読み込む。
 const ADSENSE = {
   CLIENT_ID: 'ca-pub-9798094072282530',
   DISPLAY_SLOT: '7248091040',
-  IN_ARTICLE_MID_SLOT: '2981542979',
-  IN_ARTICLE_END_SLOT: '2347740274',
+  IN_ARTICLE_MID_SLOT: '2981542979', // 1つ目の記事内広告
+  IN_ARTICLE_END_SLOT: '2347740274', // 2つ目の記事内広告
   MULTIPLEX_SLOT: '1397620680',
 };
 ---
 
-<div class="my-12 adsense-multiplex">
+<div class="my-12 adsense-multiplex" id="article-multiplex">
   <ins
     class="adsbygoogle"
     style="display:block"
     data-ad-format="autorelaxed"
     data-ad-client={ADSENSE.CLIENT_ID}
     data-ad-slot={ADSENSE.MULTIPLEX_SLOT}></ins>
-  <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
 <script is:inline define:vars={{ ADSENSE }}>
   function injectArticleAds() {
     const article = document.getElementById('article-body');
-    if (!article || article.querySelector('.adsense-display, .adsense-in-article')) return;
-    const h2s = Array.from(article.querySelectorAll(':scope > h2'));
-    if (h2s.length === 0) return;
+    const multiplex = document.getElementById('article-multiplex');
+    if (!article || article.dataset.adsInjected) return;
+    article.dataset.adsInjected = '1';
+    const push = () => (window.adsbygoogle = window.adsbygoogle || []).push({});
 
+    // 各要素の手前までの文字数（空白を除く）
+    const children = Array.from(article.children);
+    const offset = new Map();
+    let total = 0;
+    for (const el of children) {
+      offset.set(el, total);
+      total += (el.textContent || '').replace(/\s+/g, '').length;
+    }
+    const h2s = children.filter((el) => el.tagName === 'H2');
+    const summaryIndex = h2s.findLastIndex((h) => /まとめ/.test(h.textContent || ''));
+    const summary = summaryIndex > 0 ? h2s[summaryIndex] : null;
+
+    // Multiplex: まとめの節の直後（次の H2 の前。なければ本文の最後）
+    if (multiplex) {
+      if (summary) {
+        const next = h2s[summaryIndex + 1];
+        if (next) next.insertAdjacentElement('beforebegin', multiplex);
+        else article.appendChild(multiplex);
+      }
+      push();
+    }
+
+    if (h2s.length === 0) return;
     const firstH2 = h2s[0];
     const top = document.createElement('div');
     top.className = 'my-8 adsense-display';
@@ -45,25 +70,32 @@ const ADSENSE = {
            data-full-width-responsive="true"></ins>
     `;
     firstH2.insertAdjacentElement('afterend', top);
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
+    push();
 
-    // 商品カードの直後の H2 には置かない
+    // 記事内広告
+    const MIN_GAP = 1200;
+    const MIN_TO_END = 1000;
     const afterCard = (h2) => {
       const prev = h2.previousElementSibling;
       return !!prev && (prev.matches('[data-affiliatecard-link]') || !!prev.querySelector('[data-affiliatecard-link]'));
     };
-    const targets = [];
-    for (let i = 3; i < h2s.length - 1 && targets.length < 2; i++) {
-      const last = targets[targets.length - 1];
-      if ((last === undefined || i - last >= 3) && !afterCard(h2s[i])) targets.push(i);
-    }
-    const lastIndex = h2s.length - 1;
-    const prevTarget = targets[targets.length - 1];
-    if (lastIndex >= 2 && (prevTarget === undefined || lastIndex - prevTarget >= 2) && !afterCard(h2s[lastIndex])) {
-      targets.push(lastIndex);
-    }
-    for (const i of targets) {
-      const slot = i === lastIndex ? ADSENSE.IN_ARTICLE_END_SLOT : ADSENSE.IN_ARTICLE_MID_SLOT;
+    const start = offset.get(firstH2) + (firstH2.textContent || '').replace(/\s+/g, '').length;
+    const end = summary ? offset.get(summary) : total;
+    const span = end - start;
+    const count = span < 2000 ? 0 : span < 6000 ? 1 : 2;
+    const slots = [ADSENSE.IN_ARTICLE_MID_SLOT, ADSENSE.IN_ARTICLE_END_SLOT];
+    const candidates = h2s.slice(1, summary ? summaryIndex : h2s.length);
+    let lastPos = start;
+    for (let k = 1; k <= count; k++) {
+      const target = start + (span * k) / (count + 1);
+      let best = null;
+      for (const h of candidates) {
+        const pos = offset.get(h);
+        if (pos - lastPos < MIN_GAP || end - pos < MIN_TO_END || afterCard(h)) continue;
+        if (!best || Math.abs(pos - target) < Math.abs(offset.get(best) - target)) best = h;
+      }
+      if (!best) break;
+      lastPos = offset.get(best);
       const ad = document.createElement('div');
       ad.className = 'my-8 adsense-in-article';
       ad.innerHTML = `
@@ -72,10 +104,10 @@ const ADSENSE = {
              data-ad-layout="in-article"
              data-ad-format="fluid"
              data-ad-client="${ADSENSE.CLIENT_ID}"
-             data-ad-slot="${slot}"></ins>
+             data-ad-slot="${slots[k - 1]}"></ins>
       `;
-      h2s[i].insertAdjacentElement('beforebegin', ad);
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      best.insertAdjacentElement('beforebegin', ad);
+      push();
     }
   }
 
