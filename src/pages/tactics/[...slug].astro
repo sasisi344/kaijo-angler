@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '~/layouts/PageLayout.astro';
+import ArticleAds from '~/components/blog/ArticleAds.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import { getPermalink } from '~/utils/permalinks';
 
@@ -37,9 +38,10 @@ const metadata = {
   </Hero>
 
   <article class="px-6 py-16 mx-auto max-w-4xl">
-    <div class="prose prose-lg prose-md dark:prose-invert max-w-none mb-12">
+    <div id="article-body" class="prose prose-lg prose-md dark:prose-invert max-w-none mb-12">
       <Content />
     </div>
+    <ArticleAds />
 
     {subItems.length > 0 && (
       <div class="not-prose mt-12 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm">
