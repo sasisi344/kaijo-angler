@@ -169,7 +169,8 @@
   - 完了条件: 4面の見直しが反映され、`placement` が入っている
   - 検証（Check）: M11。改善日の前後4週のクリック率
 
-- [ ] **E6. 季節コラムにカードを1枚ずつ（m10・物販・工数M）12/05**
+- [x] **E6. 季節コラムにカードを1枚ずつ（m10・物販・工数M）12/05**
+  - 完了（2026-12-05）: 11月に表示のあった6本に1枚ずつ（`placement="seasonal-column"`）。検収 `.workspace/admin-review/2026-12-05-E6-TW2-C3.md`
   - 問題: 11〜2月の季節コラムは防寒具の記事以外カード0枚
   - 仮説: 仕掛け・エサの話題が多いので、文脈に合うカードなら押される
   - やること: 表示が出ている記事から順に（`january-kanburi-fat-science`・`november-sudachi-buri-guide`・`november-bottom-fishing-guide` など）。関係のない記事には入れない
@@ -192,7 +193,8 @@
   - 完了条件: 9本とも100行以上、`placement` と `image:` が入っている。使わない `cover.png` が残っていない
   - 検証（Check）: M11。`tactics/gear` のカードのクリックとセッション
 
-- [ ] **C3. 旅のアクセス記事6本にカバーを入れ、情報を確かめ直す（m10・コンテンツ・工数S）12/05**
+- [x] **C3. 旅のアクセス記事6本にカバーを入れ、情報を確かめ直す（m10・コンテンツ・工数S）12/05**
+  - 完了（2026-12-05）: 共通カバーと `lastmod`、料金・所要時間を確かめ直した（要修正30件）。篠島の閉店・釣堀紀州の最寄り・オリジナルメーカーのバスも修正。ルート図は PV が少ないので見送り。検収 `.workspace/admin-review/2026-12-05-E6-TW2-C3.md`
   - 問題: `access-kanto`・`access-kinki`・`access-kyushu`・`access-tokai`・`ensei-guide`・`setouchi-access-guide` は、カバーも `lastmod` もない。PV は90日で2〜14と少ない
   - 仮説: PV が少ないので全面リライトはしない。カバーと確認日を入れて、旅行記事からの回遊先として見た目と信頼を整える
   - やること: [[cover-gap-task]] §3・§4 のとおり。カバーは6本で共通の1枚（`column/travel/access/_covers/access-cover.jpg`）。料金・所要時間に確認日を入れ、地域ハブ4本はルート図を1枚ずつ検討する。`setouchi-access-guide`（8回）・`access-kyushu`（3回）の見出しの「一択」を減らす。`ensei-guide` と `setouchi-access-guide` の重なりは報告に書く（統合はしない）
@@ -202,6 +204,7 @@
 - [ ] **T-W. 冬の旅行記事を新しい情報で更新（m10・コンテンツ・工数M）11/14〜1/09**
   - 進捗（2026-11-13）: 鹿児島・南伊勢・白浜・千葉の4本を KA-3 で Codex へ（伊豆は KA-1 で公開済み）
   - [x] 伊豆 11/14: 完了（2026-11-14 確認）。`november-izu-autumn-leaves-trip` を KA-1 で更新・公開（`1e31af1`、`lastmod: 2026-11-08`、189行）。`publishDate: 2026-11-17`（未来の日付）は監査の残り3のまま
+  - [x] 鹿児島 12/05（T-W2）: 2026-12-05 に公式を再確認し、年末年始の記述と確認日を更新（検収 `.workspace/admin-review/2026-12-05-E6-TW2-C3.md`）
   - [x] 鹿児島・南伊勢・白浜・千葉（KA-3）: 2026-11-15 検収済み・公開可（`.workspace/admin-review/2026-11-15-KA-3.md`）。11/13 は Codex へ渡し忘れていたので 11/15 に再投入した。CC が千葉（館山の2027年の料金）・南伊勢（「完全予約制」）を直した
   - 問題: `november-izu-autumn-leaves-trip`（72行）、`december-kagoshima-ibusuki-trip`（68行）、`january-minamiise-onsen-trip`（65行）、`february-chiba-strawberry-picking-trip`（64行）は更新日がなく、月の共通カバー
   - 仮説: 施設・料金・温泉・季節の情報を新しくし、釣った魚を鍋や宿で楽しむ流れを足せば、W2 から回遊でき、旅の動機が強くなる
