@@ -48,7 +48,7 @@
 
 - <strong>範囲</strong>: 公式の告知（URL あり）に基づく、施設記事の `seasonal_closures`・`verified_at`・`status` の休止と再開、本文の休業の記述、同じ施設が出るまとめ・ランキング・トップの追随
 - <strong>範囲の外（今までどおり承認）</strong>: 閉業、記事の削除と301、順位の入れ替え、料金・営業時間の変更、公式の告知がない情報
-- <strong>条件</strong>: ビルド成功、push は1日1回まで、公開後に本番の `/api/facilities.json` を確かめて事後に報告する
+- <strong>条件</strong>: ビルド成功、公開後に本番の `/api/facilities.json` を確かめて事後に報告する
 - 電話確認はしない。公式に告知・記載がない項目は現状のまま置き、「未確認」の表記を新しく足さない
 - 手順と確認の頻度（通年で月1回ほか）: `.workspace/_inbox/2026-11-21-KA-PORTAL-09-closure-ops.md`
 
